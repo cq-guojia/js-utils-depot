@@ -13,6 +13,8 @@
 ## 当前内容
 
 - `truncateBytes(text, maxBytes, suffix = '…')`：按 UTF-8 字节数截断字符串，`suffix` 计入总长，不会切掉半个码点；不依赖 `TextEncoder`。
+- `js-utils-depot/dayjs`：Day.js 核心；官方插件与 `zh-cn` 语言包按子路径按需引入。
+- 自有插件：`dayjs/plugin/overlaps`、`month-cells`、`preset-range`、`time-unit`、`date-parts`、`valid-range`、`calendar-caption`。
 
 ## 安装
 

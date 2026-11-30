@@ -26,9 +26,18 @@ js-utils-depot/                                     # 包根
 │       │   └── zh-cn.ts                            # 中文语言包注册
 │       └── plugin/                                 # 官方与自有插件，一插件一文件
 │           ├── relative-time.ts                    # 官方相对时间插件
-│           └── duration.ts                         # 官方时长插件
+│           ├── duration.ts                         # 官方时长插件
+│           ├── overlaps.ts                         # 区间重叠判断
+│           ├── month-cells.ts                      # 6×7 月历网格
+│           ├── preset-range.ts                     # 预设表达式转时间区间
+│           ├── time-unit.ts                        # 时分秒步进与钳制
+│           ├── date-parts.ts                       # 日期部件互转
+│           ├── valid-range.ts                      # 区间有效性校验
+│           └── calendar-caption.ts                 # 日历中英文标题与表头
 ├── tests/                                          # 与导出函数同名的测试
-│   └── string.test.mjs                             # truncateBytes 边界测试
+│   ├── string.test.mjs                             # truncateBytes 边界测试
+│   ├── dayjs.test.mjs                              # 核心、插件与中文包注册
+│   └── dayjs-custom.test.mjs                       # 7 个自有插件行为测试
 ├── docs/                                           # 项目文档库
 │   ├── README.md                                   # 文档索引
 │   └── architecture/                               # 架构与设计文档
@@ -50,3 +59,4 @@ js-utils-depot/                                     # 包根
 - 2026-11-26 16:58:56：补齐源码、测试与文档的目录约定
 - 2026-11-26 22:31:29：纠正零依赖口径：允许 datetime 按函数子路径引入成熟轻量库
 - 2026-11-27 19:03:39：目录树改为 src/dayjs：核心、locale、plugin 各自独立子路径
+- 2026-11-30 12:26:26：目录树补齐 7 个自有插件与新增测试文件

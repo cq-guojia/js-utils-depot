@@ -29,6 +29,10 @@
 4. 时间默认英文；中文由 `js-utils-depot/dayjs/locale/zh-cn` 独立引入，调用方通过 `dayjs.locale('zh-cn')` 设置全局默认或用实例级 `.locale()` 隔离。
 5. 字符串函数仍按 `js-utils-depot` 根入口兼容 `truncateBytes`；非法输入按函数签名返回回退值。
 
+### 3.2 自有插件
+
+当前自有插件：`overlaps`（半开区间重叠）、`month-cells`（固定周一起排的 6×7 月历）、`preset-range`（预设表达式转 `[Dayjs, Dayjs]`）、`time-unit`（时分秒步进与钳制）、`date-parts`（`partsOf` / `fromParts`，月份 1-12）、`valid-range`（`isValidRange`）、`calendar-caption`（中英文标题与周一起排表头）。`floorToPrecision` / `ceilToPrecision` 不单独提供，直接用 Day.js `startOf` / `endOf`。
+
 ## 4. 部署
 
 | 组件 | 形态 | 副本 | 端口 |
@@ -58,3 +62,4 @@
 - 2026-11-26 16:58:56：补齐设计总览：模块边界、调用链路与不可破约束
 - 2026-11-26 22:31:29：纠正零依赖口径：允许 datetime 按函数子路径引入成熟轻量库
 - 2026-11-27 19:03:39：时间层改为 dayjs 命名：Day.js 核心、插件与语言包按能力子路径暴露
+- 2026-11-30 12:26:26：补充 7 个自有插件与 floor/ceil 不单独提供的说明
