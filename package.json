@@ -1,7 +1,7 @@
 {
   "name": "js-utils-depot",
   "version": "0.1.6",
-  "description": "通用 JS 工具集：字符串纯函数与基于 Day.js 的时间能力，按能力子路径按需引入。",
+  "description": "通用 JS 工具集：基于 Day.js 的时间能力，按能力子路径按需引入。",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -12,13 +12,7 @@
     "./dist/dayjs/plugin/*.js",
     "./dist/dayjs/locale/*.js"
   ],
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
-    },
     "./dayjs": {
       "types": "./dist/dayjs/index.d.ts",
       "import": "./dist/dayjs/index.js"

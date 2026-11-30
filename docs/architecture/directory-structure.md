@@ -4,8 +4,7 @@
 
 | 模块 | 职责 | 依赖 | 不能依赖 |
 |---|---|---|---|
-| `src/string/` | 字符串基础处理；当前含 `truncateBytes` | 无 | `src/dayjs/`、宿主 API |
-| `src/dayjs/` | Day.js 核心转发、语言包注册、官方与自有插件注册 | `dayjs@1.11.23` | `src/string/`、宿主 API |
+| `src/dayjs/` | Day.js 核心转发、语言包注册、官方与自有插件注册 | `dayjs@1.11.23` | 宿主 API |
 | `tests/` | 与导出函数同名的行为测试 | 构建产物 `dist/` | `src/` 源码 |
 | `docs/` | 文档索引、设计与目录约定 | 无 | 过程叙事 |
 
@@ -18,8 +17,6 @@ js-utils-depot/                                     # 包根
 ├── tsconfig.json                                   # TypeScript 编译配置
 ├── pnpm-lock.yaml                                  # pnpm 锁文件
 ├── src/                                            # 源码目录
-│   ├── string/                                     # 字符串基础处理
-│   │   └── truncate-bytes.ts                       # 按 UTF-8 字节截断字符串
 │   └── dayjs/                                      # 基于 Day.js 的时间能力
 │       ├── index.ts                                # Day.js 核心转发
 │       ├── locale/                                 # 语言包，按需引入
@@ -35,7 +32,6 @@ js-utils-depot/                                     # 包根
 │           ├── valid-range.ts                      # 区间有效性校验
 │           └── calendar-caption.ts                 # 日历中英文标题与表头
 ├── tests/                                          # 与导出函数同名的测试
-│   ├── string.test.mjs                             # truncateBytes 边界测试
 │   ├── dayjs.test.mjs                              # 核心、插件与中文包注册
 │   └── dayjs-custom.test.mjs                       # 7 个自有插件行为测试
 ├── docs/                                           # 项目文档库
@@ -48,8 +44,7 @@ js-utils-depot/                                     # 包根
 
 ## 5. 不可破的约束
 
-- 根 `.` 只保留对现有 `truncateBytes` 的兼容；禁止把时间能力聚合到根出口。
-- `dayjs` 核心、每个官方插件、每个自有插件、每个语言包各占一个文件与一个子路径；禁止在入口统一注册全部插件或静态引入全部语言包。
+- 不设包根出口；`dayjs` 核心、每个官方插件、每个自有插件、每个语言包各占一个文件与一个子路径；禁止在入口统一注册全部插件或静态引入全部语言包。
 - 官方插件全部做成独立子路径，用哪个引哪个；会改变 Day.js 语义的插件也只在主动 import 时生效。
 - 时间默认英文；`zh-cn` 语言包独立子路径引入；自定义时间能力写成插件并带类型声明。
 - `dayjs` 锁 `1.11.23`；新增子路径或升级依赖须同步更新本文件、`docs/architecture/overview.md` 与 `package.json` 的 `exports`。
@@ -61,3 +56,4 @@ js-utils-depot/                                     # 包根
 - 2026-11-27 19:03:39：目录树改为 src/dayjs：核心、locale、plugin 各自独立子路径
 - 2026-11-30 12:26:26：目录树补齐 7 个自有插件与新增测试文件
 - 2026-11-30 15:46:25：清理更新日志中的旧域命名残留
+- 2026-11-30 16:20:15：目录树移除 src/string 与 string 测试
