@@ -4,7 +4,7 @@
 
 | 外部系统 | 方向 | 协议 | 用途 |
 |---|---|---|---|
-| Node / 浏览器 / 小程序消费方 | 入站 | ESM import | 按能力子路径引入 Day.js 核心、插件与语言包 |
+| Node / 浏览器 / 小程序消费方 | 入站 | ESM import | 按能力子路径引入 Day.js 核心、插件、语言包与零依赖异步工具 |
 | npm registry | 出站 | npm publish（OIDC） | 发布 `dist/` 与类型声明 |
 | GitHub Actions | 出站 | tag `v*` 触发 | 构建、自检、发布 |
 
@@ -13,23 +13,28 @@
 | 模块 | 职责 | 依赖 | 不能依赖 |
 |---|---|---|---|
 | `src/dayjs/` | 基于 Day.js 的时间解析、格式化、运算、比较、插件与语言包转发 | `dayjs@1.11.23` | 宿主 API |
+| `src/delay.ts` | 顶层零依赖异步等待函数 | 无 | 宿主 API |
 | `tests/` | 验证导出函数行为 | `dist/` | `src/` 源码 |
 | `docs/` | 文档索引、设计与目录约定 | 无 | 过程叙事 |
 
-依赖方向固定为：消费方 → `package.json` 能力子路径 → `dist/` → Day.js 核心 / 插件 / 语言包 → 函数或 Dayjs 实例返回。`src/` 各域之间不互相依赖；具体文件布局见[目录结构](directory-structure.md)。
+依赖方向固定为：消费方 → `package.json` 能力子路径 → `dist/` → Day.js 核心 / 插件 / 语言包或原生 `Promise` → 函数或 Dayjs 实例返回。`src/` 各能力之间不互相依赖；具体文件布局见[目录结构](directory-structure.md)。
 
 ## 3. 关键链路
 
 ### 3.1 子路径导入与调用
 
 1. 消费方从 `js-utils-depot/dayjs` 导入 Dayjs 构造器，再按需要从 `js-utils-depot/dayjs/plugin/<名称>` 或 `js-utils-depot/dayjs/locale/<名称>` 引入插件与语言包。
-2. `package.json` 的 `exports` 把每个能力映射到 `dist/dayjs/...` 下独立文件与类型声明。
+2. `package.json` 的 `exports` 把每个能力映射到 `dist/` 下独立文件与类型声明。
 3. 插件子路径在加载时执行 `dayjs.extend(...)`，把实例方法或静态方法挂到本包持有的 Day.js 实例；不引入就不注册、不进 bundle。
 4. 时间默认英文；中文由 `js-utils-depot/dayjs/locale/zh-cn` 独立引入，调用方通过 `dayjs.locale('zh-cn')` 设置全局默认或用实例级 `.locale()` 隔离。
 
 ### 3.2 自有插件
 
 当前自有插件：`overlaps`（半开区间重叠）、`month-cells`（固定周一起排的 6×7 月历）、`preset-range`（预设表达式转 `[Dayjs, Dayjs]`）、`time-unit`（时分秒步进与钳制）、`date-parts`（`partsOf` / `fromParts`，月份 1-12）、`valid-range`（`isValidRange`）、`calendar-caption`（中英文标题与周一起排表头）。`floorToPrecision` / `ceilToPrecision` 不单独提供，直接用 Day.js `startOf` / `endOf`。
+
+### 3.3 零依赖异步等待
+
+`js-utils-depot/delay` 导出 `delay(ms): Promise<void>`，在给定时长后 resolve，供消费方替代逐处手写的 `new Promise(resolve => setTimeout(resolve, ms))`。该子路径不依赖 dayjs，也不引入任何运行时第三方包；`setTimeout` 由模块内局部类型声明提供，不依赖 tsconfig 引入 DOM 或 Node 类型库。
 
 ## 4. 部署
 
@@ -39,7 +44,7 @@
 
 ## 5. 不可破的约束
 
-- 不设包根出口；`dayjs` 核心、每个官方插件、每个自有插件、每个语言包各占一个子路径；禁止在入口统一注册全部插件或静态引入全部语言包。
+- 不设包根出口；`dayjs` 核心、每个官方插件、每个自有插件、每个语言包、每个独立函数各占一个子路径；禁止在入口统一注册全部插件或静态引入全部语言包。
 - 时间默认英文；中文语言包独立引入，`zh-cn` 与 `en` 是内置范围，其他语言由调用方注册 locale 对象。
 - 自定义时间能力以 Day.js 插件提供，实例方法支持链式调用，静态方法按 Day.js 插件模型导出；插件必须带类型声明。
 - `dayjs` 锁 `1.11.23`；升级须评估插件兼容性与行为变化。
@@ -63,3 +68,6 @@
 - 2026-11-30 15:46:25：清理更新日志中的旧域命名残留
 - 2026-11-30 16:20:15：移除 string 域与根入口兼容，包仅保留 dayjs 子路径
 - 2026-11-30 21:16:29：清除系统上下文中残留的字符串纯函数描述
+- 2026-12-16 17:25:59：新增 promise/delay 零依赖异步等待子路径
+- 2026-12-16 20:17:36：delay 改为顶层独立子路径 ./delay，不再设 promise 域
+- 2026-12-16 21:04:01：复核与源码一致：delay 顶层子路径、依赖方向改为各能力互不依赖

@@ -1,7 +1,7 @@
 {
   "name": "js-utils-depot",
-  "version": "0.1.6",
-  "description": "通用 JS 工具集：基于 Day.js 的时间能力，按能力子路径按需引入。",
+  "version": "0.1.7",
+  "description": "通用 JS 工具集：基于 Day.js 的时间能力与零依赖异步工具，按能力子路径按需引入。",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -24,6 +24,10 @@
     "./dayjs/plugin/*": {
       "types": "./dist/dayjs/plugin/*.d.ts",
       "import": "./dist/dayjs/plugin/*.js"
+    },
+    "./delay": {
+      "types": "./dist/delay.d.ts",
+      "import": "./dist/delay.js"
     }
   },
   "files": [
