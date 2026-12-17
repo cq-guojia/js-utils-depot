@@ -1,6 +1,6 @@
 {
   "name": "js-utils-depot",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "通用 JS 工具集：基于 Day.js 的时间能力与零依赖异步工具，按能力子路径按需引入。",
   "license": "MIT",
   "repository": {
@@ -10,31 +10,37 @@
   "type": "module",
   "sideEffects": [
     "./dist/dayjs/plugin/*.js",
-    "./dist/dayjs/locale/*.js"
+    "./dist/dayjs/plugin/*.cjs",
+    "./dist/dayjs/locale/*.js",
+    "./dist/dayjs/locale/*.cjs"
   ],
   "exports": {
     "./dayjs": {
       "types": "./dist/dayjs/index.d.ts",
-      "import": "./dist/dayjs/index.js"
+      "import": "./dist/dayjs/index.js",
+      "require": "./dist/dayjs/index.cjs"
     },
     "./dayjs/locale/zh-cn": {
       "types": "./dist/dayjs/locale/zh-cn.d.ts",
-      "import": "./dist/dayjs/locale/zh-cn.js"
+      "import": "./dist/dayjs/locale/zh-cn.js",
+      "require": "./dist/dayjs/locale/zh-cn.cjs"
     },
     "./dayjs/plugin/*": {
       "types": "./dist/dayjs/plugin/*.d.ts",
-      "import": "./dist/dayjs/plugin/*.js"
+      "import": "./dist/dayjs/plugin/*.js",
+      "require": "./dist/dayjs/plugin/*.cjs"
     },
     "./delay": {
       "types": "./dist/delay.d.ts",
-      "import": "./dist/delay.js"
+      "import": "./dist/delay.js",
+      "require": "./dist/delay.cjs"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.json && node scripts/emit-cjs.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "node --test tests/*.test.mjs",
     "check": "pnpm run build && pnpm run test"
