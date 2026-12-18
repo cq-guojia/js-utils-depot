@@ -1,7 +1,6 @@
 {
   "identity": {"uuid": "8d557c6d-7c93-43ac-8c73-5d623e82e1c6"},
   "tasks": {
-    "20261218-0823-2d66-新增-result-域统一返回对象": {"category": "新能力", "created": "2026-12-18 08:23:16", "creator": "8d557c6d-7c93-43ac-8c73-5d623e82e1c6", "creator_name": "GuoJia-Agent", "finished": null, "owner": "8d557c6d-7c93-43ac-8c73-5d623e82e1c6", "owner_name": "GuoJia-Agent", "started": "2026-12-18 08:23:16", "status": "doing", "tags": ["result", "返回对象", "公共能力"], "title": "新增 result 域统一返回对象", "updated": "2026-12-18 11:39:18", "worklog": "worklog/202612/18-0823-2d66-新增-result-域统一返回对象.md"}
   },
   "version": "20261022000000"
 }
