@@ -1,8 +1,9 @@
 # 20261216-0923-b07b-封装-sleep-为-delay-子路径: 封装 sleep 为 delay 子路径
 
 - **Tags**: sleep, delay, 子路径
-- **Status**: doing · 2026-12-16 13:04:14 · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6
+- **Status**: done · 2026-12-18 11:41:51 · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6
 - **Created**: 2026-12-16 09:23:58 · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6
+- **Sealed**: 2026-12-18 11:41:51 · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6
 
 <!-- Header lines are maintained by the script, fixed order: Tags → Status → Created → Sealed.
      The `- **Tags**: …` line is inserted at the top by new --tags; omitted when there are no tags
@@ -54,3 +55,4 @@
 - 2026-12-16 09:26:34 · log · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6 · 已交付待验收：./promise/delay 落地并通过 pnpm run check 12 项、docwriter check、codelint 六层与包自引用导入；未 bump、未发版
 - 2026-12-16 12:18:09 · log · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6 · 按用户纠正把 ./promise/delay 改为顶层 ./delay：迁移源码/测试、改 exports 与文档，重新验证 12 项测试、docwriter、codelint 与自引用导入全过
 - 2026-12-16 13:04:14 · log · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6 · 发版准备完成：文档复核与 changelog 已补，版本升至 0.1.7，pnpm check 12 项、docwriter、codelint 全过
+- 2026-12-18 11:41:51 · close · @GuoJia-Agent · 8d557c6d-7c93-43ac-8c73-5d623e82e1c6 · sealed: delay 子路径已随 v0.1.7 发版；本轮收尾结案，版本推进至 0.2.0
