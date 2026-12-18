@@ -14,6 +14,7 @@
 |---|---|---|---|
 | `src/dayjs/` | 基于 Day.js 的时间解析、格式化、运算、比较、插件与语言包转发 | `dayjs@1.11.23` | 宿主 API |
 | `src/delay.ts` | 顶层零依赖异步等待函数 | 无 | 宿主 API |
+| `src/result.ts` | 顶层统一返回对象与 Promise 包装 | 无 | 宿主 API、业务语义 |
 | `tests/` | 验证导出函数行为 | `dist/` | `src/` 源码 |
 | `docs/` | 文档索引、设计与目录约定 | 无 | 过程叙事 |
 
@@ -35,6 +36,10 @@
 ### 3.3 零依赖异步等待
 
 `js-utils-depot/delay` 导出 `delay(ms): Promise<void>`，在给定时长后 resolve，供消费方替代逐处手写的 `new Promise(resolve => setTimeout(resolve, ms))`。该子路径不依赖 dayjs，也不引入任何运行时第三方包；`setTimeout` 由模块内局部类型声明提供，不依赖 tsconfig 引入 DOM 或 Node 类型库。
+
+### 3.4 统一返回对象
+
+`js-utils-depot/result` 导出 `Result<T>` / `ResultError` 与两个函数。`Result` 三个字段恒有（`success`、`data: T`、`error: ResultError`），`createResult()` 给出默认值（成功、无数据、空错误），因此调用方可以逐项赋值（`result.success = false`、`result.error = { … }`），消费端直接 `if (!result.success)`，成功取 `result.data`、失败读 `result.error.message`，不需要 `!`、`?.` 或判定函数。`toResult(pending)` 只接收 `Promise`，`await` / `then` 归调用方；失败按结构归一成 `ResultError`——对象带 `kind` + `message` 就直接取（`statusCode` 落到 `code`、`data` 落到 `detail`），其余归 `unknown`。包内不识别 HTTP、flag 或登录态等业务语义，也不校验「成功时是否赋过 `data`」，该责任归调用方；与 `delay` 一样是源码顶层单文件子路径，不设包根出口。
 
 ## 4. 部署
 
@@ -71,3 +76,7 @@
 - 2026-12-16 17:25:59：新增 promise/delay 零依赖异步等待子路径
 - 2026-12-16 20:17:36：delay 改为顶层独立子路径 ./delay，不再设 promise 域
 - 2026-12-16 21:04:01：复核与源码一致：delay 顶层子路径、依赖方向改为各能力互不依赖
+- 2026-12-18 16:25:16：新增 result 统一返回对象子路径及其边界说明
+- 2026-12-18 16:32:56：result 改为源码顶层单文件子路径
+- 2026-12-18 16:52:48：result 导出拆成同步组与 toResult，移除 attempt
+- 2026-12-18 19:38:09：result 改为字段恒有 + 默认值（`createResult` / `toResult`），移除构造器与判定函数

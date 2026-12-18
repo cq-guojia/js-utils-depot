@@ -6,6 +6,7 @@
 |---|---|---|---|
 | `src/dayjs/` | Day.js 核心转发、语言包注册、官方与自有插件注册 | `dayjs@1.11.23` | 宿主 API |
 | `src/delay.ts` | 顶层零依赖异步等待函数 | 无 | 宿主 API |
+| `src/result.ts` | 顶层统一返回对象与 Promise 包装 | 无 | 宿主 API、业务语义 |
 | `tests/` | 与导出函数同名的行为测试 | 构建产物 `dist/` | `src/` 源码 |
 | `docs/` | 文档索引、设计与目录约定 | 无 | 过程叙事 |
 
@@ -32,11 +33,14 @@ js-utils-depot/                                     # 包根
 │   │       ├── date-parts.ts                       # 日期部件互转
 │   │       ├── valid-range.ts                      # 区间有效性校验
 │   │       └── calendar-caption.ts                 # 日历中英文标题与表头
-│   └── delay.ts                                    # 定时 resolve 的零依赖函数
+│   ├── delay.ts                                    # 定时 resolve 的零依赖函数
+│   └── result.ts                                   # 统一返回对象，无运行时依赖
 ├── tests/                                          # 与导出函数同名的测试
 │   ├── dayjs.test.mjs                              # 核心、插件与中文包注册
 │   ├── dayjs-custom.test.mjs                       # 7 个自有插件行为测试
-│   └── delay.test.mjs                              # delay 行为测试
+│   ├── delay.test.mjs                              # delay 行为测试
+│   ├── result.test.mjs                             # 默认值、字段改写与 toResult 的运行时行为
+│   └── result.types.ts                             # 字段恒有与默认值的编译期断言
 ├── docs/                                           # 项目文档库
 │   ├── README.md                                   # 文档索引
 │   └── architecture/                               # 架构与设计文档
@@ -62,3 +66,7 @@ js-utils-depot/                                     # 包根
 - 2026-11-30 16:20:15：目录树移除 src/string 与 string 测试
 - 2026-12-16 17:25:59：目录树与模块表新增 promise/delay 及对应测试
 - 2026-12-16 20:17:36：目录树移除 promise 域，delay.ts 与 delay.test.mjs 移至顶层
+- 2026-12-18 16:25:16：新增 result 域、./result 子路径与对应测试
+- 2026-12-18 16:32:56：result 改为源码顶层单文件，移除域内 types.ts / index.ts
+- 2026-12-18 16:52:48：result 拆成同步构造/判别与 toResult 两组导出，移除 attempt
+- 2026-12-18 19:38:09：result 改为字段恒有 + 默认值，测试改为默认值与字段改写断言
